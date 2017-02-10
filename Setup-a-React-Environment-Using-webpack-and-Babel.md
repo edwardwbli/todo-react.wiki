@@ -23,6 +23,7 @@
   // add the scripts key to your package.json
 
   "scripts": {
+    "build": "webpack",
     "start": "webpack-dev-server"
   },
 
