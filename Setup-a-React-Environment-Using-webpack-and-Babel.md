@@ -28,3 +28,16 @@ module.exports = {
   }
 }
 ```
+
+* .babelrc
+```js
+/* 
+    ./.babelrc
+*/  
+{
+    "presets":[
+        "es2015", "react"
+    ]
+}
+```
+
