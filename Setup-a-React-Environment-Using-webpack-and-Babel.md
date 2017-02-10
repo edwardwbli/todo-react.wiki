@@ -5,15 +5,49 @@
   > yarn add webpack webpack-dev-server path  
   > yarn add babel-loader babel-core babel-preset-es2015 babel-preset-react --dev  
   > yarn add react react-dom  
+  > yarn add html-webpack-plugin 
 
 ## 2. Config 
 
+* package.js
+```js
+/*
+    ./package.json
+*/
+{
+  "name": "hello-world-react",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+
+  // add the scripts key to your package.json
+
+  "scripts": {
+    "start": "webpack-dev-server"
+  },
+
+  "dependencies": {
+  ...
+  },
+  "devDependencies": {
+  ...
+  }
+}
+
+```
 * webpack.config.js
 ```js
 /*
     ./webpack.config.js
 */
 const path = require('path');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const HtmlWebpackPluginConfig = new HtmlWebpackPlugin({
+  template: './client/index.html',
+  filename: 'index.html',
+  inject: 'body'
+})
+
 module.exports = {
   entry: './client/index.js',
   output: {
@@ -25,7 +59,8 @@ module.exports = {
       { test: /\.js$/, loader: 'babel-loader', exclude: /node_modules/ },
       { test: /\.jsx$/, loader: 'babel-loader', exclude: /node_modules/ }
     ]
-  }
+  },
+ plugins: [HtmlWebpackPluginConfig]
 }
 ```
 
