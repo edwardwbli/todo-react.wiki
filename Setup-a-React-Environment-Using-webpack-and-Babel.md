@@ -5,7 +5,7 @@
   > yarn add webpack webpack-dev-server path  
   > yarn add babel-loader babel-core babel-preset-es2015 babel-preset-react --dev  
   > yarn add react react-dom  
-  > yarn add html-webpack-plugin 
+  > yarn add html-webpack-plugin   
   > yarn add reactstrap react-addons-transition-group react-addons-css-transition-group  
 
 ## 2. Config 
