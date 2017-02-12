@@ -8,6 +8,7 @@
   > yarn add html-webpack-plugin   
   > yarn add reactstrap react-addons-transition-group react-addons-css-transition-group  
   > yarn add bootstrap@4.0.0-alpha.6
+  > yarn add extract-text-webpack-plugin@^2.0.0-beta
 
 ## 2. Config 
 
@@ -44,6 +45,7 @@
     ./webpack.config.js
 */
 const path = require('path');
+
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const HtmlWebpackPluginConfig = new HtmlWebpackPlugin({
   template: './client/index.html',
@@ -51,20 +53,38 @@ const HtmlWebpackPluginConfig = new HtmlWebpackPlugin({
   inject: 'body'
 })
 
+const ExtractTextPlugin = require('extract-text-webpack-plugin');
+const ExtractTextPluginConfig = new ExtractTextPlugin({
+  filename: 'build.min.css'
+})
+const ExtractTextPluginCSSLoader = ExtractTextPlugin.extract({
+  use: 'css-loader'
+})
 module.exports = {
-  entry: './client/index.js',
-  output: {
-    path: path.resolve('dist'),
-    filename: 'index_bundle.js'
-  },
-  module: {
-    loaders: [
-      { test: /\.js$/, loader: 'babel-loader', exclude: /node_modules/ },
-      { test: /\.jsx$/, loader: 'babel-loader', exclude: /node_modules/ }
-    ]
-  },
- plugins: [HtmlWebpackPluginConfig]
+    entry: './client/index.js',
+    output: {
+        path: path.resolve('dist'),
+        filename: 'index_bundle.js'
+    },
+    module: {
+        loaders: [
+            {
+                test: /\.js$/,
+                loader: 'babel-loader',
+                exclude: /node_modules/
+            }, {
+                test: /\.jsx$/,
+                loader: 'babel-loader',
+                exclude: /node_modules/
+            }, {
+                test: /\.css$/,
+                loader: ExtractTextPluginCSSLoader
+            }
+        ]
+    },
+    plugins: [HtmlWebpackPluginConfig,ExtractTextPluginConfig]
 }
+
 ```
 
 * .babelrc
