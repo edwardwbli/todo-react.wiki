@@ -100,6 +100,7 @@ module.exports = {
 ```
 
 * folder tree 
+```
 |-client /*include all src for client site*/
 |----index.js
 |----index.html
@@ -109,4 +110,4 @@ module.exports = {
 |-package.json
 |-yarn.lock
 |-.babelrc
-
+```
