@@ -7,6 +7,7 @@
   > yarn add react react-dom  
   > yarn add html-webpack-plugin   
   > yarn add reactstrap react-addons-transition-group react-addons-css-transition-group  
+  > yarn add bootstrap@4.0.0-alpha.6
 
 ## 2. Config 
 
