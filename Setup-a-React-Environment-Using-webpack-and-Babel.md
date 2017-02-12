@@ -7,7 +7,7 @@
   > yarn add react react-dom  
   > yarn add html-webpack-plugin   
   > yarn add reactstrap react-addons-transition-group react-addons-css-transition-group  
-  > yarn add bootstrap@4.0.0-alpha.6
+  > yarn add bootstrap@4.0.0-alpha.6  
   > yarn add extract-text-webpack-plugin@^2.0.0-beta
 
 ## 2. Config 
@@ -98,4 +98,15 @@ module.exports = {
     ]
 }
 ```
+
+* folder tree 
+|-client /*include all src for client site*/
+|----index.js
+|----index.html
+|----App.jsx
+|-dist /*include all webpack output file for page*/
+|-webpack.config.js
+|-package.json
+|-yarn.lock
+|-.babelrc
 
